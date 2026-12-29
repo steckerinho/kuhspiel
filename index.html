@@ -135,6 +135,7 @@ dialog h2{font-size:28px}
 #farms{display:grid;gap:10px;margin:16px 0 22px}.farm{background:#fff;border-radius:18px;padding:12px 14px}.farm.me{background:#ffdc85}.farm h3{margin:0;font-size:19px;display:flex;justify-content:space-between;gap:10px;overflow-wrap:anywhere}.farm h3 span{flex:none}.farm p{margin:2px 0 0;font-size:15px}
 .farm .pt{height:10px;border-radius:5px;background:#2c173522;margin:8px 0;overflow:hidden}.pt i{display:block;height:100%;background:#7f3f8c;border-radius:5px}
 .folk{display:flex;flex-wrap:wrap;gap:6px}.folk span{width:72px;text-align:center;font-size:13px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}.folk svg{display:block;width:64px;height:58px;margin:0 auto 3px;overflow:visible}.farm .del{min-height:44px;font-weight:800;text-decoration:underline;font-size:15px}
+.acc label{display:block;font-weight:800;margin:12px 0 4px}.acc input{width:100%;height:50px;font:800 17px Nunito,sans-serif;border:2px solid #b99b86;border-radius:14px;padding:0 14px;background:#fff;color:#2c1735}.acc .code{font:800 21px ui-monospace,monospace;background:#ffdc85;border-radius:14px;padding:14px;text-align:center;user-select:text;-webkit-user-select:text}.acc small{font-size:14px;display:block;margin-top:4px}.acc .err{color:#a3172f;font-weight:800;min-height:22px;margin:10px 0 0}
 #svTx{width:100%;height:84px;margin-top:10px;border:2px solid #b99b86;border-radius:14px;padding:10px;font:16px monospace;background:#fff;color:#2c1735;user-select:text;-webkit-user-select:text}
 #out{width:100%;height:90px;margin-top:8px;border:2px solid #b99b86;border-radius:14px;padding:10px;font:13px monospace;background:#fff;color:#2c1735;user-select:text;-webkit-user-select:text}#dFr h4{margin:20px 0 6px;font-size:18px}#dFr>p{margin:6px 0;font-weight:600}
 .prog{height:14px;border-radius:7px;background:#2c173522;overflow:hidden}.prog i{display:block;height:100%;background:#7f3f8c;border-radius:7px;transition:width .5s}
@@ -183,15 +184,16 @@ dialog h2+p,dialog>p{margin:18px 0 10px;font-weight:800}.grid+header{margin-top:
 <dialog id="dNet" aria-label="Duell-Einladung"><h2 id="netT"></h2><p id="netP" role="status"></p><div id="netB"></div></dialog>
 <dialog id="dTeam" aria-label="Team wählen"><header><h2>Wähl dein Team</h2><button class="x">Zu</button></header><p id="teamP"></p><div class="grid cows" id="team"></div><button class="big" id="teamGo">Los geht’s</button></dialog>
 <section id="adv" hidden aria-label="Abenteuer"><svg id="advBg" viewBox="0 0 800 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div id="advIn"></div><div id="advP"><p id="advT" role="status"></p><div id="advB"></div></div></section>
+<dialog id="dAcc" aria-label="Konto"><div class="acc" id="acc"></div></dialog>
 <dialog id="dFr" aria-label="Höfe vergleichen"><header><h2>Höfe vergleichen</h2><button class="x">Zu</button></header>
 <form class="line" id="fFarm"><input id="farmIn" maxlength="20" placeholder="Name deines Hofs" aria-label="Name deines Hofs" autocomplete="off"><button>Speichern</button></form>
-<div id="farms"></div>
+<div id="kf"></div><div id="farms"></div>
 <p>Punkte gibt es fürs Pflegen, dazu 50 für jede Kuh der Herde, 50 für jede gesammelte Art und 100 für jede Plakette.</p>
-<h4>Mit Code vergleichen</h4><p>Schick deinen Code an Freunde und füg ihren hier ein. Ein Code zeigt den Stand, an dem er kopiert wurde.</p>
+<div id="codeBox"><h4>Mit Code vergleichen</h4><p>Schick deinen Code an Freunde und füg ihren hier ein. Ein Code zeigt den Stand, an dem er kopiert wurde.</p>
 <button id="code">Meinen Code kopieren</button><textarea id="out" readonly hidden aria-label="Dein Code"></textarea>
-<form class="line" id="fCode" style="margin-top:10px"><input id="codeIn" placeholder="Code von Freunden" aria-label="Code von Freunden" autocomplete="off" autocapitalize="off"><button>Hinzufügen</button></form><p id="frSt" role="status"></p>
+<form class="line" id="fCode" style="margin-top:10px"><input id="codeIn" placeholder="Code von Freunden" aria-label="Code von Freunden" autocomplete="off" autocapitalize="off"><button>Hinzufügen</button></form><p id="frSt" role="status"></p></div>
 <h4 id="liveH">Live vergleichen</h4><p id="liveSt"></p><button class="x wide" id="hide" hidden>Meinen Hof nicht mehr zeigen</button></dialog>
-<dialog id="dSnd" aria-label="Einstellungen"><header><h2>Einstellungen</h2><button class="x">Zu</button></header><p>Tipp beide Proben an und bleib bei der, die du hörst.</p><div class="grid two"><button id="t-el">Muh, Probe 1<small>antippen</small></button><button id="t-web">Muh, Probe 2<small>antippen</small></button></div><p>Lautstärke</p><div class="grid three"><button id="v-leise">Leise</button><button id="v-mittel">Mittel</button><button id="v-laut">Laut</button></div><p id="sndSt" role="status"></p><button class="x wide" id="sndOn"></button><p>Nichts zu hören? Während der Probe lauter stellen und prüfen, ob Kopfhörer oder ein Bluetooth-Lautsprecher verbunden sind.</p>
+<dialog id="dSnd" aria-label="Einstellungen"><header><h2>Einstellungen</h2><button class="x">Zu</button></header><div id="accRow"></div><p>Tipp beide Proben an und bleib bei der, die du hörst.</p><div class="grid two"><button id="t-el">Muh, Probe 1<small>antippen</small></button><button id="t-web">Muh, Probe 2<small>antippen</small></button></div><p>Lautstärke</p><div class="grid three"><button id="v-leise">Leise</button><button id="v-mittel">Mittel</button><button id="v-laut">Laut</button></div><p id="sndSt" role="status"></p><button class="x wide" id="sndOn"></button><p>Nichts zu hören? Während der Probe lauter stellen und prüfen, ob Kopfhörer oder ein Bluetooth-Lautsprecher verbunden sind.</p>
 <h3 class="dh">Spielstand mitnehmen</h3><p>Kopier deinen Spielstand und füg ihn auf dem anderen Gerät oder in der anderen Fassung des Spiels hier ein. Er ist auch eine gute Sicherung.</p><button class="big" id="svOut">Spielstand kopieren</button><textarea id="svTx" aria-label="Spielstand" placeholder="Spielstand hier einfügen" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea><button class="big alt" id="svIn">Eingefügten Spielstand laden</button><p id="svSt" role="status"></p><div id="webTip"></div></dialog>
 <dialog id="dName" aria-label="Name"><header><h2>Wie soll sie heißen?</h2><button class="x">Zu</button></header><form id="f"><input id="nameIn" maxlength="18" aria-label="Name der Kuh" autocomplete="off"><button>Taufen</button></form></dialog>
 <script>/* MQTT.js 5.10.1, MIT-Lizenz, github.com/mqttjs/MQTT.js */
@@ -221,22 +223,24 @@ window.KUH_WEB = 1;
   let code = fromUrl() || norm(load()); if (code.length != 8) code = rand(8); store(code);
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   const me = rand(16).toLowerCase(), enc = new TextEncoder(), dec = new TextDecoder();
-  let my = {}, seq = 0, others = new Map(), subs = [], snap = null, key = null, base = '', epoch = 0, sendT = 0, clients = [];
+  let my = {}, seq = 0, others = new Map(), subs = [], snap = null, rooms = new Map(), sendT = 0, clients = [], extra = [];
   const peers = () => snap || (snap = Object.freeze([{ peer: me, by: null, isMe: true, sameTab: true, kind: 'viewer', guest: false, presence: my }, ...others.values()]));
   let fireT = 0;
   const fire = () => { snap = null; if (!fireT) fireT = setTimeout(() => { fireT = 0; for (const f of subs) { try { f({ peers: peers() }) } catch (e) { console.error(e) } } }, 0) };
-  async function send(bye) {
-    const k = key, b = base; if (!k) return;
-    const iv = crypto.getRandomValues(new Uint8Array(12)), body = enc.encode(JSON.stringify({ i: me, s: ++seq, t: Date.now(), p: my, bye: !!bye }));
-    const c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, body)), out = new Uint8Array(12 + c.length); out.set(iv); out.set(c, 12);
-    for (const q of clients) if (q.connected) q.publish(b + '/' + me, out);
+  async function send(bye, only) {
+    if (!rooms.size) return; const body = enc.encode(JSON.stringify({ i: me, s: ++seq, t: Date.now(), p: my, bye: !!bye }));
+    for (const [b, k] of [...rooms]) {
+      if (only && b != only) continue; const iv = crypto.getRandomValues(new Uint8Array(12));
+      const c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, body)), out = new Uint8Array(12 + c.length); out.set(iv); out.set(c, 12);
+      for (const q of clients) if (q.connected) q.publish(b + '/' + me, out);
+    }
   }
   const soon = () => { if (!sendT) sendT = setTimeout(() => { sendT = 0; send().catch(() => { }) }, 90) };
   async function hear(topic, msg) {
-    const k = key, e = epoch; if (!k || !topic.startsWith(base + '/') || msg.length > 40000) return;
+    const b = topic.slice(0, topic.lastIndexOf('/')), k = rooms.get(b); if (!k || msg.length > 40000) return;
     try {
       const u = new Uint8Array(msg), d = JSON.parse(dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(0, 12) }, k, u.slice(12))));
-      if (e != epoch || d.i == me || typeof d.i != 'string' || !d.p || typeof d.p != 'object') return;
+      if (!rooms.has(b) || d.i == me || typeof d.i != 'string' || !d.p || typeof d.p != 'object') return;
       const o = others.get(d.i); if (o && d.s <= o.seq) return;
       if (d.bye) { if (others.delete(d.i)) fire(); return }
       const same = o && JSON.stringify(o.presence) == JSON.stringify(d.p);
@@ -244,32 +248,65 @@ window.KUH_WEB = 1;
       if (!o) soon(); if (!same) fire(); else snap = null;
     } catch (x) { }
   }
-  async function enter() {
-    const e = ++epoch, old = base; key = null; others.clear(); fire();
-    const raw = await crypto.subtle.importKey('raw', enc.encode(code), 'PBKDF2', false, ['deriveKey', 'deriveBits']);
+  async function derive(c) {
+    const raw = await crypto.subtle.importKey('raw', enc.encode(c), 'PBKDF2', false, ['deriveKey', 'deriveBits']);
     const p = s => ({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode('kuhherde-' + s), iterations: 120000 });
     const k = await crypto.subtle.deriveKey(p('key'), raw, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
     const t = new Uint8Array(await crypto.subtle.deriveBits(p('topic'), raw, 128));
-    if (e != epoch) return; key = k; base = 'kuhherde/v1/' + [...t].map(x => x.toString(16).padStart(2, '0')).join('');
-    for (const q of clients) if (q.connected) { if (old) q.unsubscribe(old + '/+'); q.subscribe(base + '/+', () => soon()) }
+    return ['kuhherde/v1/' + [...t].map(x => x.toString(16).padStart(2, '0')).join(''), k];
   }
+  const known = new Map(); let job = Promise.resolve();
+  const enter = () => job = job.then(async () => {
+    const want = new Map(); for (const c of [code, ...extra]) { if (!known.has(c)) known.set(c, await derive(c)); want.set(...known.get(c)) }
+    const gone = [...rooms.keys()].filter(b => !want.has(b)), neu = [...want.keys()].filter(b => !rooms.has(b));
+    for (const b of gone) { await send(true, b); rooms.delete(b); for (const q of clients) if (q.connected) q.unsubscribe(b + '/+') }
+    for (const b of neu) { rooms.set(b, want.get(b)); for (const q of clients) if (q.connected) q.subscribe(b + '/+', () => soon()) }
+    if (gone.length) { others.clear(); fire(); soon() }
+  }).catch(() => { });
   function connect() {
     if (clients.length) return;
     clients = BROKERS.map(url => {
       const q = mqtt.connect(url, { clientId: 'kuh_' + rand(14), clean: true, keepalive: 30, reconnectPeriod: 4000, connectTimeout: 12000, protocolVersion: 4 });
-      q.on('connect', () => { if (base) q.subscribe(base + '/+', () => soon()); fire() }); q.on('close', fire); q.on('error', () => { }); q.on('message', hear); return q });
+      q.on('connect', () => { for (const b of rooms.keys()) q.subscribe(b + '/+', () => soon()); fire() }); q.on('close', fire); q.on('error', () => { }); q.on('message', hear); return q });
   }
   const room = {
     presence: async patch => { my = { ...my }; for (const k in patch) patch[k] === null ? delete my[k] : my[k] = patch[k]; fire(); soon() },
     peers, connected: () => clients.some(q => q.connected), onPeers: f => { subs.push(f); fire(); return () => { subs = subs.filter(x => x != f) } },
-    group: () => code, setGroup: c => { c = norm(c); if (c.length != 8) return false; if (c != code) { send(true).catch(() => { }); code = c; store(c); enter() } return true }
+    group: () => code, setGroup: c => { c = norm(c); if (c.length != 8) return false; if (c != code) { code = c; store(c); enter() } return true },
+    setExtra: a => { a = a.filter(x => typeof x == 'string' && x.length > 30).slice(0, 30); if (a.join() != extra.join()) { extra = a; enter() } }
   };
   setInterval(() => { send().catch(() => { }); const n = Date.now(); let ch = false; for (const [k, o] of others) if (n - o.seen > GONE) { others.delete(k); ch = true } if (ch) fire() }, BEAT);
   addEventListener('pagehide', () => { send(true).catch(() => { }) }); addEventListener('pageshow', () => soon()); document.addEventListener('visibilitychange', () => { if (!document.hidden) soon() });
   addEventListener('hashchange', () => { const c = fromUrl(); if (c) { room.setGroup(c); history.replaceState(null, '', location.pathname) } });
-  window.claude = { use: async n => { if (n != 'room' || !crypto.subtle || !window.mqtt) return null; connect(); enter().catch(() => { }); return room } };
+  window.claude = { use: async n => { if (n != 'room' || !crypto.subtle || !window.mqtt) return null; connect(); enter(); return room } };
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => { });
+})();
+/* Konto: spricht mit Supabase (Anmeldung, Spielstand, Freunde). Der Schlüssel hier ist der öffentliche, er darf im Browser stehen. */
+(() => {
+  const C = window.KUH_SB || { url: 'https://teyllvaqwfuxotderodx.supabase.co', key: 'sb_publishable_aaNQylC9hUfXcUN8vpTzwA_SVX-2BSB' }, KEY = 'kuh-konto';
+  let s = null, ref = null; try { s = JSON.parse(localStorage.getItem(KEY)) } catch (e) { }
+  const keep = x => { s = x; try { x ? localStorage.setItem(KEY, JSON.stringify(x)) : localStorage.removeItem(KEY) } catch (e) { } };
+  const hex = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
+  const mail = async n => 'k' + (await hex('kuhspiel:' + n.toLowerCase())).slice(0, 32) + '@spieler.invalid';
+  const err = c => Object.assign(new Error(c), { code: c });
+  async function post(path, body, tok, extra) {
+    let r; try { r = await fetch(C.url + path, { method: 'POST', headers: { apikey: C.key, 'Content-Type': 'application/json', ...(tok ? { Authorization: 'Bearer ' + tok } : {}) }, body: JSON.stringify(body), ...extra }) } catch (e) { throw err('netz') }
+    let j = null; try { j = await r.json() } catch (e) { } return { st: r.status, ok: r.ok, j };
+  }
+  const take = (j, name) => keep({ id: j.user.id, name, at: j.access_token, rt: j.refresh_token, exp: Date.now() + j.expires_in * 1000 });
+  async function token() {
+    if (!s) throw err('anmeldung'); if (s.exp - Date.now() > 60000) return s.at;
+    if (!ref) ref = (async () => {
+      /* anderer Tab kann schon erneuert haben */ try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && o.id == s.id && o.exp - Date.now() > 60000) { s = o; return } } catch (e) { }
+      const r = await post('/auth/v1/token?grant_type=refresh_token', { refresh_token: s.rt }); if (r.ok) return take(r.j, s.name); if (r.st == 400 || r.st == 401 || r.st == 403) { keep(null); throw err('anmeldung') } throw err('netz')
+    })().finally(() => ref = null);
+    await ref; if (!s) throw err('anmeldung'); return s.at;
+  }
+  async function rpc(f, a = {}, extra) { const r = await post('/rest/v1/rpc/' + f, a, await token(), extra); if (r.ok) return r.j; if (r.st == 401) { if (s) s.exp = 0; throw err('netz') } throw err('server') }
+  const fn = async (b, tok) => { const r = await post('/functions/v1/konto', b, tok); if (r.ok) return r.j; throw err(r.j && r.j.fehler || 'server') };
+  async function login(name, pw) { const r = await post('/auth/v1/token?grant_type=password', { email: await mail(name.trim()), password: pw }); if (r.st == 429) throw err('zuoft'); if (!r.ok) throw err(r.st == 400 ? 'falsch' : 'server'); take(r.j, name.trim()); const d = await rpc('stand_laden'); if (d && d.name) keep({ ...s, name: d.name }); return d }
+  window.KUH_KONTO = { me: () => s && { id: s.id, name: s.name }, rpc, login, create: (name, passwort) => fn({ was: 'anlegen', name: name.trim(), passwort }), reset: (name, rettung, passwort) => fn({ was: 'neues_passwort', name: name.trim(), rettung, passwort }), remove: async () => { await fn({ was: 'loeschen' }, await token()); keep(null) }, logout: () => { const t = s && s.at; keep(null); if (t) post('/auth/v1/logout?scope=local', {}, t).catch(() => { }) } };
 })();
 </script>
 <script>
@@ -445,7 +482,7 @@ try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
 function norm(){for(const c of[S,...S.herd,...S.res]){c.st??=2;c.sh=!!c.sh;for(const k of['kr','ab','te','tn'])c[k]??=0;c.ge??=80;c.bo??=20;c.td??='';if(!KIND[c.kind])c.kind='highland';S.book[c.kind]=2}}
 norm();
 let base=S.t,ready=false,doc=null,timer,busy=false,again=false,game=null,sayT=0;
-const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let wiped=false;const local=()=>{if(wiped)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 async function push(){if(!doc||!ready)return;if(busy){again=true;return}busy=true;try{await doc.set({...S})}catch(e){}await pushFarm();busy=false;if(again){again=false;push()}}
 function save(){S.t=now();base=S.t;local();clearTimeout(timer);timer=setTimeout(push,1200)}
 function aging(c,n){const h=Math.max(0,(n-c.at)/36e5);c.at=n;
@@ -609,7 +646,7 @@ const needId=()=>{if(!S.fid)S.fid=Math.random().toString(36).slice(2,12)+now().t
 const enc=f=>{const j=JSON.stringify([f.fid,f.farm,f.gold,f.cows.map(c=>[c.name,c.kind,c.col,c.hat,c.neck,c.xp,c.st,c.sh?1:0,c.kr,c.ab,c.te,c.bo,c.fm]),f.book,f.badges]);let t='';new TextEncoder().encode(j).forEach(b=>t+=String.fromCharCode(b));return'MUH1.'+btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')+'.'};
 const dec=t=>{try{const m=t.replace(/\s+/g,' ').match(/MUH1\.([\w-]+)\./);if(!m)return null;const b=atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),a=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))));return clean({fid:a[0],farm:a[1],gold:a[2],cows:a[3].map(c=>({name:c[0],kind:c[1],col:c[2],hat:c[3],neck:c[4],xp:c[5],st:c[6],sh:c[7],kr:c[8],ab:c[9],te:c[10],bo:c[11],fm:c[12]})),book:a[4],badges:a[5]})}catch(e){return null}};
 async function pushFarm(){if(!farmDoc||!S.farm||!S.show)return;needId();const f=myFarm(),j=JSON.stringify(f);if(j==farmLast)return;try{await farmDoc.set(f);farmLast=j;liveOK=true}catch(e){liveOK=false}if($('dFr').open)frUI()}
-function frUI(){const live=Object.values(LIVE),seen=new Set(live.map(f=>f.fid).filter(Boolean));
+function frUI(){kfUI();const live=Object.values(LIVE),seen=new Set(live.map(f=>f.fid).filter(Boolean));
  const all=[{...myFarm(),me:1},...live.map(f=>({...f,live:1})),...S.friends.map(clean).filter(f=>f&&!seen.has(f.fid)).map(f=>({...f,code:1}))].map(f=>({...f,p:points(f)})).sort((a,b)=>b.p-a.p),top=Math.max(1,all[0].p);
  $('farms').replaceChildren(...all.map((f,i)=>{const e=document.createElement('section');e.className='farm'+(f.me?' me':'');const old=f.cows.reduce((a,c)=>c.xp>a.xp?c:a);
   e.innerHTML=`<h3><b>${i+1}. ${esc(f.farm)}${f.me?' (du)':''}</b><span>${f.p} Punkte</span></h3><div class="pt"><i style="width:${f.p/top*100}%"></i></div><div class="folk"></div><p>${f.cows.length} ${f.cows.length==1?'Kuh':'Kühe'}, ${kinds(f)} von ${KEYS.length} Arten, ${f.badges} ${f.badges==1?'Plakette':'Plaketten'}, ${f.gold} Taler. Am besten gepflegt: ${esc(old.name)}</p>${f.me?'':'<button class="del du">Gegen diese Herde üben</button> '}${f.code?'<button class="del">Entfernen</button>':''}`;
@@ -618,7 +655,7 @@ function frUI(){const live=Object.values(LIVE),seen=new Set(live.map(f=>f.fid).f
   if(f.code)e.querySelector('.del:not(.du)').onclick=()=>{S.friends=S.friends.filter(x=>x.fid!=f.fid);save();frUI()};return e}));
  $('liveSt').textContent=liveOK===false||!farmDoc?'Hier nicht verfügbar: Dein Hof kann in dieser Ansicht nicht live gespeichert werden. Nimm stattdessen den Code.':!S.farm?'Gib deinem Hof oben einen Namen. Dann sehen ihn alle, die dieses Spiel öffnen dürfen.':S.show?'Dein Hof ist sichtbar: Alle, die dieses Spiel öffnen dürfen, sehen Hofname, Kühe, Punkte und Taler.':'Dein Hof wird gerade nicht gezeigt. Zum Zeigen oben den Hofnamen speichern.';
  $('hide').hidden=!(farmDoc&&S.farm&&S.show&&liveOK)}
-$('bFr').onclick=()=>{if(game||walking||eating)return;FX.tap();noBrush();$('farmIn').value=S.farm;$('frSt').textContent='';$('out').hidden=true;frUI();$('dFr').showModal();$('dFr').scrollTop=0};
+$('bFr').onclick=()=>{if(game||walking||eating)return;kfLoad();FX.tap();noBrush();$('farmIn').value=S.farm;$('frSt').textContent='';$('out').hidden=true;frUI();$('dFr').showModal();$('dFr').scrollTop=0};
 $('fFarm').onsubmit=e=>{e.preventDefault();const v=$('farmIn').value.trim();if(!v)return;S.farm=v;S.show=true;needId();$('farmIn').blur();save();FX.coin();frUI()};
 $('code').onclick=async()=>{needId();save();const t=`Mein Kuhhof „${S.farm||'Mein Hof'}“: ${enc(myFarm())}`;try{await navigator.clipboard.writeText(t);$('frSt').textContent='Code kopiert. Jetzt in einer Nachricht einfügen.'}catch(e){$('out').hidden=false;$('out').value=t;$('out').select();$('frSt').textContent='Markier den Text und kopier ihn.'}};
 $('fCode').onsubmit=e=>{e.preventDefault();const f=dec($('codeIn').value),m=t=>$('frSt').textContent=t;if(!f||!f.fid)return m('Dieser Code ist unvollständig. Kopier die ganze Nachricht.');if(f.fid==S.fid)return m('Das ist dein eigener Code.');
@@ -799,7 +836,7 @@ function lobby(){if($('dDuel').open)lobUI();if(!walking)meetFarms();const mePeer
 async function quick(tm){if(!RM||netErr||!RM.connected())return anyBot(tm);looking=tm;let stop=false;pres({look:true,busy:false});net('Suche einen Gegner …','Wer jetzt auch auf „Schnelles Duell“ tippt, spielt gegen dich. Sonst kommt gleich ein Bot.',[['Sofort gegen einen Bot',()=>stop=true]]);lobby();
  for(let t=0;t<8000&&looking&&!stop;t+=200)await wait(200);if(!looking)return;looking=null;pres({look:false});$('dNet').close();anyBot(tm)}
 function lobUI(){const o=others();$('lobby').replaceChildren(...o.map(p=>{const e=document.createElement('div'),b=!!p.presence.busy;e.className='row2';e.innerHTML='<div><b><i class="dot"></i><span></span></b><small></small></div><button>Fordern</button>';e.querySelector('span').textContent=pName(p)+(p.isMe?' (dein anderes Gerät)':'');e.querySelector('small').textContent=b?'spielt gerade ein Duell':'ist gerade im Spiel';const t=e.querySelector('button');t.disabled=b;t.style.opacity=b?.4:1;t.onclick=()=>{$('dDuel').close();pickTeam(`Gegen ${pName(p)}, live. Bis zu drei Kühe treten an, die erste fängt an.`,tm=>invite(p.peer,pName(p),tm))};return e}));
- if(WEB)grpUI();$('lobN').textContent=WEB?(!RM?'Live-Duelle brauchen eine sichere Verbindung (https). Gegen Bots kannst du immer spielen.':!RM.connected()?'Keine Verbindung zum Netz. Gegen Bots kannst du trotzdem spielen.':o.length?'Alle in eurer Runde sehen deinen Hofnamen und deine Herde.':'Gerade ist niemand aus eurer Runde im Spiel. Lad Freunde ein oder spiel gegen einen Bot.'):!RM||netErr?'Live-Duelle sind in dieser Ansicht nicht möglich. Dafür müsst ihr beide bei Claude angemeldet sein, und dein Freund braucht eine Einladung per E-Mail. Gegen Bots kannst du immer spielen.':o.length?'Wer das Spiel gerade offen hat, sieht auch deinen Hofnamen.':'Gerade ist kein Freund im Spiel. Beim schnellen Duell springt dann ein Bot ein.'}
+ if(WEB)grpUI();$('lobN').textContent=WEB?(!RM?'Live-Duelle brauchen eine sichere Verbindung (https). Gegen Bots kannst du immer spielen.':!RM.connected()?'Keine Verbindung zum Netz. Gegen Bots kannst du trotzdem spielen.':o.length?'Deine Freunde und alle in eurer Runde sehen deinen Hofnamen und deine Herde.':'Gerade ist kein Freund im Spiel. Lad Freunde ein oder spiel gegen einen Bot.'):!RM||netErr?'Live-Duelle sind in dieser Ansicht nicht möglich. Dafür müsst ihr beide bei Claude angemeldet sein, und dein Freund braucht eine Einladung per E-Mail. Gegen Bots kannst du immer spielen.':o.length?'Wer das Spiel gerade offen hat, sieht auch deinen Hofnamen.':'Gerade ist kein Freund im Spiel. Beim schnellen Duell springt dann ein Bot ein.'}
 function grpUI(){if(!RM?.group||$('grp').contains(document.activeElement))return;$('grp').innerHTML=`<p>Eure Runde hat den Code <b style="font-size:20px;white-space:nowrap">${esc(RM.group())}</b>. Alle mit diesem Code treffen sich hier.</p><button class="big" id="grpInv" style="margin:0 0 10px">Freunde einladen</button><form class="line" id="grpF"><input id="grpIn" placeholder="Code von Freunden" aria-label="Code einer anderen Runde" maxlength="12" autocapitalize="characters" autocomplete="off"><button>Beitreten</button></form><p id="grpS" role="status"></p>`;
  $('grpInv').onclick=async()=>{const url=location.href.split('#')[0]+'#runde='+RM.group(),text=`Komm in meine Kuhrunde! Code: ${RM.group()}`;try{if(navigator.share)await navigator.share({title:'Meine Hochlandkuh',text,url});else{await navigator.clipboard.writeText(text+' '+url);$('grpS').textContent='Einladung kopiert.'}}catch(e){if(e.name!='AbortError')$('grpS').textContent=url}};
  $('grpF').onsubmit=e=>{e.preventDefault();const ok=RM.setGroup($('grpIn').value);$('grpIn').blur();if(ok){FX.coin();lobUI();$('grpS').textContent='Du bist jetzt in dieser Runde.'}else $('grpS').textContent='Ein Code hat 8 Zeichen.'}}
@@ -864,12 +901,57 @@ let svSure='';$('svIn').onclick=()=>{const t=$('svTx').value,m=t.replace(/\s+/g,
  if(!d){svSure='';st.textContent='Dieser Spielstand ist unvollständig. Kopier ihn noch einmal ganz.';return}
  if(svSure!=m[1]){svSure=m[1];st.textContent=`Gefunden: ${d.name} (insgesamt ${1+d.herd.length+d.res.length} ${d.herd.length+d.res.length?'Kühe':'Kuh'}), ${d.gold} Taler. Dein jetziger Spielstand hier wird ersetzt. Zum Bestätigen noch einmal auf „laden“ tippen.`;return}
  svSure='';S={...S,...d};norm();$('svTx').value='';save();draw();FX.win();$('dSnd').close();say(`Willkommen zurück! ${S.name} ist da.`,4000)};
+/* ---- Konto (nur eigenständige Fassung) ---- */
+const K=WEB&&window.KUH_KONTO||null,FEHLER={netz:'Keine Verbindung. Prüf dein Internet und versuch es noch mal.',falsch:'Spielername oder Passwort stimmt nicht.',vergeben:'Diesen Spielernamen gibt es schon.',name:'Der Name braucht 3 bis 16 Zeichen: Buchstaben, Zahlen, - und _.',passwort:'Das Passwort braucht mindestens 8 Zeichen und darf nicht zu einfach sein.',rettung:'Name und Rettungscode passen nicht zusammen.',zuoft:'Das waren zu viele Versuche. Probier es in einer Stunde noch mal.',anmeldung:'Bitte melde dich neu an.'};
+const ftx=e=>FEHLER[e?.code]||'Das hat nicht geklappt. Versuch es gleich noch mal.';
+let syn={id:'',t:0},synTx='',lastPut=0,wahl=null;try{syn=JSON.parse(localStorage.getItem('kuh-sync'))||syn}catch(e){}
+const setSyn=(id,t)=>{syn={id,t};try{localStorage.setItem('kuh-sync',JSON.stringify(syn))}catch(e){}},accRow=()=>{if(!K)return;const m=K.me(),e=$('accRow');e.innerHTML=`<div class="row2">${svg(I.cow)}<div><b></b><small></small></div><button>${m?'Konto':'Anmelden'}</button></div>`;e.querySelector('b').textContent=m?m.name:'Ohne Konto';e.querySelector('small').textContent=m?synTx||'Spielstand wird im Konto gesichert':'Deine Herde ist nur auf diesem Gerät';e.querySelector('button').onclick=()=>{$('dSnd').close();accUI(m?'ich':'start')}};
+const adopt=d=>{const f=fixSave(d.daten||{});if(!f)return false;const q=d.daten.q;if(q&&Array.isArray(q.id)&&q.n&&q.id.every(i=>QS.some(x=>x[0]==i)))f.q={d:str(q.d,10),n:{...q.n},id:q.id.slice(0,3)};S={...S,...f};norm();S.t=base=d.t;setSyn(K.me().id,d.t);local();draw();return true};
+async function put(){const m=K.me();if(!m)return;const quiet=document.hidden,w=6000-(now()-lastPut);if(!quiet&&w>0)await wait(w);if(!ready||!K.me())return;lastPut=now();if(!S.fid)needId();const t=S.t,bas=syn.id==m.id?syn.t:0;
+ try{const r=await K.rpc('stand_sichern',{p_daten:{...S,friends:S.friends.slice(0,30)},p_t:t,p_basis:bas,p_hof:S.show?myFarm():null},quiet?{keepalive:true}:{});if(r.ok){setSyn(m.id,t);synTx='Zuletzt gesichert um '+new Date().toLocaleTimeString('de',{hour:'2-digit',minute:'2-digit'})+' Uhr'}else{ready=false;wahl=r;ask2()}}
+ catch(e){synTx=e.code=='anmeldung'?'Bitte neu anmelden':'Noch nicht gesichert, keine Verbindung';if(e.code=='anmeldung'){ready=false;doc=null}}}
+/* zwei verschiedene Stände: Spieler entscheidet */
+const zahl=d=>`${1+(d.herd?.length||0)+(d.res?.length||0)} Kühe, ${num(d.gold,1e7)} Taler, ${Object.values(d.book||{}).filter(x=>x==2).length} Arten`,wann=t=>new Date(t).toLocaleString('de',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+function ask2(){if(!wahl)return;if(game||walking||eating){setTimeout(ask2,1500);return}document.querySelectorAll('dialog[open]').forEach(d=>d.close());accUI('wahl')}
+async function sync(d){const m=K.me();if(!m)return;ready=false;doc={set:put};try{d=d||await K.rpc('stand_laden')}catch(e){synTx=ftx(e);if(e.code!='anmeldung')setTimeout(()=>{if(!ready&&!wahl)sync()},20000);return}
+ if(!d?.id)return;if(!S.farm){S.farm='Hof '+m.name.slice(0,16)}const mineHere=!syn.id||syn.id==m.id;
+ if(!d.daten){if(!mineHere)return frisch();ready=true;if(!S.t)save();else push()}
+ else if(!S.t||!mineHere||(syn.id==m.id&&S.t==syn.t)){if(d.t!=S.t||!mineHere)adopt(d);else setSyn(m.id,d.t);ready=true}
+ else if(syn.id==m.id&&d.t==syn.t){ready=true;push()}
+ else if(d.t==S.t){setSyn(m.id,d.t);ready=true}else{wahl=d;return ask2()}
+ kfLoad()}
+const frisch=()=>{wiped=true;try{localStorage.removeItem(KEY);localStorage.removeItem('kuh-sync')}catch(e){}location.reload()};
+const feld=(id,l,t,ac,h='')=>`<label for="${id}">${l}</label><input id="${id}" type="${t}" autocomplete="${ac}" autocapitalize="off" spellcheck="false" required maxlength="${t=='password'?72:20}">${h?`<small>${h}</small>`:''}`;
+function accUI(v,o={}){const e=$('acc'),head=(t,zu=true)=>`<header><h2>${t}</h2>${zu?'<button class="x" type="button" id="aX">Zu</button>':''}</header>`,go=(id,f)=>{const b=$(id);if(b)b.onclick=f};
+ const form=(f)=>{const F=$('aF');F.onsubmit=async ev=>{ev.preventDefault();const b=F.querySelector('.big'),t=b.textContent;b.disabled=true;b.textContent='Einen Moment …';$('aE').textContent='';try{await f()}catch(x){if($('aE'))$('aE').textContent=ftx(x)}b.disabled=false;b.textContent=t}};
+ if(v=='start'){e.innerHTML=head(o.first?'Willkommen!':'Konto',!o.first)+`<p>Mit einem Konto ist deine Herde gesichert und du spielst auf jedem Gerät weiter. Freunde finden dich über deinen Spielernamen.</p><button class="big" id="aN">Konto anlegen</button><button class="big alt" id="aL">Ich habe schon ein Konto</button>${o.first?'<button class="big alt" id="aO">Erst mal ohne Konto spielen</button>':''}`;go('aN',()=>accUI('neu'));go('aL',()=>accUI('login'));go('aO',()=>$('dAcc').close())}
+ if(v=='neu'){e.innerHTML=head('Konto anlegen')+`<form id="aF">${feld('aName','Spielername','text','username','3 bis 16 Zeichen. Den sehen andere, nimm also nicht deinen vollen Namen.')}${feld('aPw','Passwort','password','new-password','Mindestens 8 Zeichen')}<p class="err" id="aE" role="alert"></p><button class="big">Konto anlegen</button></form><button class="big alt" id="aB">Zurück</button><p>Gespeichert werden nur Spielername, Passwort (unlesbar verschlüsselt) und dein Spielstand. Eine E-Mail-Adresse brauchst du nicht. Dein Konto kannst du jederzeit löschen.</p>`;go('aB',()=>accUI('start'));
+  form(async()=>{const n=$('aName').value.trim(),p=$('aPw').value;if(!/^[A-Za-z0-9ÄÖÜäöüß_-]{3,16}$/.test(n))throw{code:'name'};if(p.length<8)throw{code:'passwort'};const r=await K.create(n,p);let d=null;try{d=await K.login(n,p)}catch(x){}accUI('code',{code:r.rettung,d})})}
+ if(v=='code'){const c=o.code.match(/.{4}/g).join('-');e.innerHTML=head('Dein Rettungscode',false)+`<p>Falls du dein Passwort vergisst, kommst du nur mit diesem Code wieder an deine Herde. Schreib ihn auf oder mach ein Bildschirmfoto.</p><p class="code">${esc(c)}</p><button class="big alt" id="aC">Kopieren</button><button class="big" id="aW">Hab ich gesichert</button>`;go('aC',async()=>{try{await navigator.clipboard.writeText(c);$('aC').textContent='Kopiert'}catch(x){}});go('aW',()=>{$('dAcc').close();if(K.me()){say(`Hallo ${K.me().name}! Dein Konto ist fertig.`,4000);sync(o.d)}else accUI('login')})}
+ if(v=='login'){e.innerHTML=head('Anmelden')+`<form id="aF">${feld('aName','Spielername','text','username')}${feld('aPw','Passwort','password','current-password')}<p class="err" id="aE" role="alert"></p><button class="big">Anmelden</button></form><button class="big alt" id="aR">Passwort vergessen</button><button class="big alt" id="aB">Zurück</button>`;go('aB',()=>accUI('start'));go('aR',()=>accUI('reset'));form(async()=>{const d=await K.login($('aName').value,$('aPw').value);$('dAcc').close();say(`Willkommen zurück, ${K.me().name}!`,4000);sync(d)})}
+ if(v=='reset'){e.innerHTML=head('Neues Passwort')+`<form id="aF">${feld('aName','Spielername','text','username')}${feld('aCo','Rettungscode','text','off')}${feld('aPw','Neues Passwort','password','new-password','Mindestens 8 Zeichen')}<p class="err" id="aE" role="alert"></p><button class="big">Passwort ändern</button></form><button class="big alt" id="aB">Zurück</button>`;go('aB',()=>accUI('login'));form(async()=>{const n=$('aName').value,p=$('aPw').value,r=await K.reset(n,$('aCo').value,p);let d=null;try{d=await K.login(n,p)}catch(x){}accUI('code',{code:r.rettung,d})})}
+ if(v=='ich'){const m=K.me();if(!m)return accUI('start');e.innerHTML=head('Dein Konto')+`<h3 class="dh" id="aNm"></h3><p>${esc(synTx||'Dein Spielstand wird automatisch gesichert.')}</p><button class="big" id="aS">Jetzt sichern</button><button class="big alt" id="aA">Abmelden</button><button class="big alt" id="aD">Konto löschen</button><p class="err" id="aE" role="alert"></p>`;$('aNm').textContent=m.name;
+  go('aS',async()=>{lastPut=0;if(!ready)await sync();else{S.t=S.t||now();await put()}if(K.me()&&$('aNm'))accUI('ich')});go('aA',async()=>{$('aE').textContent='Sichere deine Herde …';lastPut=0;if(ready&&S.t)await put();if(S.t&&syn.t!=S.t){$('aE').textContent='Deine Herde ist noch nicht gesichert. Mit Internet noch mal versuchen.';return}K.logout();frisch()});
+  let zwei=false;go('aD',async()=>{if(!zwei){zwei=true;$('aD').textContent='Wirklich endgültig löschen';$('aE').textContent='Konto, gesicherter Spielstand und Freundschaften werden gelöscht. Deine Herde bleibt nur auf diesem Gerät.';return}try{await K.remove();doc=null;ready=false;KF=[];LIVE={};RM?.setExtra?.([]);setSyn('',0);$('dAcc').close();say('Dein Konto ist gelöscht.',4000)}catch(x){$('aE').textContent=ftx(x)}})}
+ if(v=='wahl'){const w=wahl;e.innerHTML=head('Welche Herde behalten?',false)+`<p>Im Konto und auf diesem Gerät liegen verschiedene Spielstände. Der andere wird ersetzt.</p><button class="big" id="a1">Aus dem Konto<br><small>${zahl(w.daten)}, ${wann(w.t)}</small></button><button class="big" id="a2">Von diesem Gerät<br><small>${zahl(S)}, ${wann(S.t)}</small></button>`;go('a1',()=>{wahl=null;adopt(w);ready=true;$('dAcc').close();kfLoad()});go('a2',()=>{wahl=null;setSyn(K.me().id,w.t);ready=true;lastPut=0;save();$('dAcc').close();kfLoad()})}
+ go('aX',()=>$('dAcc').close());if(!$('dAcc').open)$('dAcc').showModal();$('dAcc').scrollTop=0}
+$('dAcc').addEventListener('cancel',e=>{if(!$('aX'))e.preventDefault()});
+/* Freunde über den Spielernamen */
+let KF=[],kfT=0;
+async function kfLoad(force){if(!K?.me()||!force&&now()-kfT<4000)return;kfT=now();try{KF=await K.rpc('freunde')||[]}catch(e){return}LIVE={};for(const f of KF)if(f.art=='freund'){const h=clean(f.hof);if(h)LIVE[f.id]={...h,farm:`${h.farm} (${f.name})`}}RM?.setExtra?.(KF.map(f=>f.geheim).filter(Boolean));if($('dFr').open)frUI();const a=KF.filter(f=>f.art=='anfrage').length;$('bFr').style.boxShadow=a?'0 0 0 3px #ffc845':''}
+function kfUI(){if(!K)return;const m=K.me(),e=$('kf');$('codeBox').hidden=!!m;if(!m){e.innerHTML='<p style="margin-top:14px">Mit einem Konto kannst du Freunde über ihren Spielernamen hinzufügen.</p><button class="big" id="kfA" style="margin-top:0">Konto anlegen oder anmelden</button>';$('kfA').onclick=()=>{$('dFr').close();accUI('start')};return}
+ if(!$('kfF')){e.innerHTML='<form class="line" id="kfF" style="margin-top:10px"><input id="kfN" maxlength="16" placeholder="Spielername" aria-label="Spielername eines Freundes" autocapitalize="off" autocomplete="off" spellcheck="false"><button>Hinzufügen</button></form><p id="kfS" role="status"></p><div id="kfL"></div>';
+  $('kfF').onsubmit=async ev=>{ev.preventDefault();const n=$('kfN').value.trim();if(!n)return;$('kfN').blur();try{const r=await K.rpc('freund_anfragen',{p_name:n});$('kfS').textContent={angefragt:`Anfrage an ${n} ist raus.`,freunde:`Du und ${n} seid jetzt Freunde.`,schon:`${n} ist schon dein Freund.`,wartet:`${n} hat deine Anfrage noch nicht angenommen.`,selbst:'Das bist du selbst.',voll:'Mehr Freunde passen nicht in die Liste.',unbekannt:`Einen Spieler namens ${n} gibt es nicht.`}[r]||'';if(r=='angefragt'||r=='freunde')$('kfN').value='';kfLoad(true)}catch(x){$('kfS').textContent=ftx(x)}}}
+ $('kfL').replaceChildren(...KF.map(f=>{const d=document.createElement('div');d.className='row2';d.innerHTML=`<div><b></b><small>${f.art=='anfrage'?'möchte dein Freund sein':f.art=='wartet'?'Anfrage verschickt':'dein Freund'}</small></div>${f.art=='anfrage'?'<button class="ja">Annehmen</button>':''}<button class="nein" style="background:#ecdccb;color:#2c1735">${f.art=='anfrage'?'Nein':'Entfernen'}</button>`;d.querySelector('b').textContent=f.name;const a=ok=>async()=>{const b=d.querySelector('.nein');if(!ok&&f.art=='freund'&&!b.dataset.s){b.dataset.s=1;b.textContent='Sicher?';return}try{await K.rpc('freund_antwort',{p_id:f.id,p_ok:ok});kfLoad(true)}catch(x){$('kfS').textContent=ftx(x)}};d.querySelector('.nein').onclick=a(false);const j=d.querySelector('.ja');if(j)j.onclick=a(true);return d}))}
+function kontoStart(){if(!K)return;if(K.me())sync();else{let s=1;try{s=localStorage.getItem('kuh-start');localStorage.setItem('kuh-start','1')}catch(e){}if(!s)accUI('start',{first:true})}
+ setInterval(()=>{if(document.hidden||!K.me())return;kfLoad();if(ready&&!busy&&S.t&&S.t!=syn.t&&!walking)push()},60000);addEventListener('online',()=>{if(K.me()){if(ready)push();else if(!wahl)sync()}});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&K.me()&&ready&&S.t==syn.t&&!walking&&!game&&!eating)sync()})}
 /* ---- Rest ---- */
 document.querySelectorAll('header .x').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target==d)d.close()}));
 let rn=null;const rename=c=>{if(game||walking)return;rn=c;$('nameIn').value=c.name;$('dName').showModal();$('nameIn').select()};$('who').onclick=()=>rename(S);
 $('f').onsubmit=e=>{e.preventDefault();const v=$('nameIn').value.trim();if(v&&rn){rn.name=v;save();draw();if($('dCow').open)$('card').querySelector('h2').textContent=v;else say(`${v}! Der Name gefällt mir.`);if($('dHerd').open)herdUI()}$('dName').close()};
-const sndUI=()=>{$('sndOn').textContent=S.mute?'Ton ist aus, einschalten':'Ton ist an, ausschalten';for(const m of['el','web'])$('t-'+m).className=mode==m&&!S.mute?'on':'';for(const v in VOLS)$('v-'+v).className=vol==v?'on':''};
+const sndUI=()=>{accRow();$('sndOn').textContent=S.mute?'Ton ist aus, einschalten':'Ton ist an, ausschalten';for(const m of['el','web'])$('t-'+m).className=mode==m&&!S.mute?'on':'';for(const v in VOLS)$('v-'+v).className=vol==v?'on':''};
 for(const v in VOLS)$('v-'+v).onclick=()=>{vol=v;for(const k in CACHE)delete CACHE[k];try{localStorage.setItem('hk-vol',v)}catch(e){}if(S.mute){S.mute=false;save();draw()}wake();moo();sndUI()};
 $('snd').onclick=()=>{if(game)return;sndUI();status(sndMsg||'Tipp eine Probe an.');$('dSnd').showModal()};
 $('sndOn').onclick=()=>{S.mute=!S.mute;if(!S.mute){wake();moo()}else POOL.forEach(a=>a.pause());save();draw();sndUI()};
@@ -877,9 +959,9 @@ for(const m of['el','web'])$('t-'+m).onclick=()=>{mode=m;S.mute=false;unlocked=f
 (async()=>{for(const k in RAW)await render(k,RAW[k]).catch(()=>{})})();
 pass();draw();if(!S.trips)say('Neu: Tipp auf „Suchen“ und finde wilde Kühe!',7000);
 setInterval(()=>{if(document.hidden)return;ambient();if(game||walking)return;pass();local();draw()},1000);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){local();if(S.t>0&&S.t==base){clearTimeout(timer);push()}}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){local();if(S.t>0&&S.t==base&&(!K||S.t!=syn.t)){clearTimeout(timer);push()}}});
 if(WEB){$('liveH').hidden=$('liveSt').hidden=true;$('webTip').innerHTML='<h3 class="dh">Als App auf dem Handy</h3><p>iPhone: in Safari auf „Teilen“ und dann „Zum Home-Bildschirm“. Android: im Browser-Menü „App installieren“ oder „Zum Startbildschirm“. Mach das am besten, bevor du einen Spielstand lädst.</p>'}
-netStart();
+netStart().then(()=>kfLoad(true));kontoStart();
 (async()=>{try{const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);const id=user&&await user.id();if(!db||!id)return;doc=db.doc('data/users/'+id+'/cow');farmDoc=db.doc('farms/'+id);
  db.collection('farms').limit(200).onSnapshot(q=>{LIVE={};q.docs.forEach(x=>{if(x.id==id)return;const f=clean(x.data());if(f)LIVE[x.id]=f});if($('dFr').open)frUI()},()=>{});
  doc.onSnapshot(s=>{const d=s.exists&&s.data();
