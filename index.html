@@ -36,6 +36,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 #dark{background:#12123c;opacity:0;transition:opacity .8s;pointer-events:none}
 .night #dark{opacity:.34}.stall #dark{opacity:0}.dim #dark{opacity:.55}
 .stall #snow{display:none}
+#herd{position:absolute;inset:0;z-index:0;isolation:isolate;pointer-events:none}#herd button{pointer-events:auto}.brush,.brush *{touch-action:none!important}.brush #herd button,.brush .poo,.brush #gift,.brush #calf,.brush #bait,.brush #radT{pointer-events:none!important}
 #herd button{position:absolute;width:min(27vw,17vh,140px);transform:translateX(-50%) scale(var(--s,1));transform-origin:50% 100%}#herd svg{display:block;width:100%;overflow:visible}.game #herd{display:none}
 #stars{opacity:0}.night #stars{opacity:1}
 #cow{position:absolute;bottom:4%;left:50%;width:min(94vw,54vh,470px);transform:translateX(-50%) scale(var(--s,1));transform-origin:50% 96%;transition:transform .5s;cursor:pointer;overflow:visible;touch-action:none}
@@ -587,7 +588,7 @@ function draw(){const a=age(),h=new Date().getHours(),i=AGE.indexOf(a),nx=AGE[i+
  tint(S).forEach((c,j)=>document.documentElement.style.setProperty('--c'+(j+1),c));
  const sc=S.stall?'stall':S.land,sk=sc+(sc=='tal'?S.ges.n:'');if(sk!=scn){scn=sk;$('scene').innerHTML=(SCENE[sc]||SCENE.hoch)()}
  const mates=S.herd.map((c,j)=>[c,j]).filter(([c])=>!!c.stall==!!S.stall),nk=JSON.stringify(mates.map(([c,j])=>[j,c.name,c.kind,c.hat,c.neck,c.col,c.ev,c.gc,c.sh,c.mu,!!c.sleep,old2(c)[0]]));
- if(nk!=hk){hk=nk;$('herd').replaceChildren(...mates.map(([c,j],i)=>{const b=document.createElement('button');b.dataset.j=j;b.setAttribute('aria-label','Zu '+c.name+' gehen');b.style.cssText=`left:${[88,12,70,30,93][i]}%;bottom:${[21,22,28,29,32][i]}%;z-index:${[2,2,1,1,0][i]};--s:${old2(c)[2]}`;b.append(mini(c));return b}))}
+ if(nk!=hk){hk=nk;$('herd').replaceChildren(...mates.map(([c,j],i)=>{const b=document.createElement('button');b.dataset.j=j;b.setAttribute('aria-label','Zu '+c.name+' gehen');b.style.cssText=`left:${[89,11,7,95,24][i]}%;bottom:${[15,17,29,28,33][i]}%;z-index:${[4,3,2,1,0][i]};--s:${(old2(c)[2]*[1,1,.8,.8,.72][i]).toFixed(2)}`;b.append(mini(c));return b}))}
  $('bStall').innerHTML=svg(S.stall?I.grass:I.barn)+(S.stall?'Raus':'Stall');$('bStall').setAttribute('aria-label',S.stall?'Auf die Weide bringen':'In den Stall bringen');
  if(!$('bGo').innerHTML){$('bGo').innerHTML=svg(I.bino)+'Suchen<b id="goN"></b>';$('bGo').setAttribute('aria-label','Wilde Kühe suchen');$('bDuel').innerHTML=svg(I.horn)+'Duell';$('bBook').innerHTML=svg(I.book)+'Buch';$('bBook').setAttribute('aria-label','Kuhbuch');$('bHerd').innerHTML=svg(I.cow)+'Herde';$('bLand').innerHTML=svg(I.hill)+'Weiden';$('bFr').innerHTML=svg(I.cup)+'Freunde';$('bQ').innerHTML=svg(I.list)+'Heute'}
  const n=Math.max(0,Math.ceil((88-S.coat)/13)),mud=SPOT.map(([x,y],j)=>j<n?`<path transform="translate(${x} ${y})" d="M-15 2C-18-10-4-14 2-11S18-8 15 3 6 12-2 10-13 11-15 2Z" fill="#5a3c28"/><path transform="translate(${x} ${y})" d="M-8 0q6-7 9 0t8-2" stroke="#8b6547" stroke-width="3" fill="none"/>`:'');
@@ -669,15 +670,16 @@ $('b-water').onclick=()=>{if(!awake()||eating)return;noBrush();if(S.water>96)ret
 $('b-coat').onclick=e=>{if(!awake())return;if(e.detail===0){FX.brush();gain('coat',14);return say('Das tut gut!')}stage.classList.toggle('brush');draw();if(stage.classList.contains('brush')){const[x,y]=at(270,200);$('tool').style.left=x+'px';$('tool').style.top=y+'px';say('Mit dem Finger übers Fell streichen.',3500)}};
 $('b-rest').onclick=()=>{if(game||walking||eating)return;noBrush();if(!S.sleep&&S.rest>92)return say('Ich bin doch gar nicht müde.');S.sleep=!S.sleep;if(S.sleep){S.xp+=3;$('say').textContent='Gute Nacht.';FX.lull()}else moo();sayT=now()+1500;save();draw()};
 $('tool').innerHTML=svg(I.brush);
-let last=null,len=0,strokes=0;
-stage.addEventListener('pointerdown',e=>{if(stage.classList.contains('brush')&&!e.target.closest('button'))last=[e.clientX,e.clientY]});
+let last=null,len=0,strokes=0,bEnd=0;
+stage.addEventListener('pointerdown',e=>{if(stage.classList.contains('brush')&&!e.target.closest('button')){last=[e.clientX,e.clientY];const s=stage.getBoundingClientRect();$('tool').style.left=e.clientX-s.left+'px';$('tool').style.top=e.clientY-s.top+'px'}});
+stage.addEventListener('touchmove',e=>{if(stage.classList.contains('brush'))e.preventDefault()},{passive:false});
 addEventListener('pointerup',()=>last=null);addEventListener('pointercancel',()=>last=null);
 stage.addEventListener('pointermove',e=>{const s=stage.getBoundingClientRect(),x=e.clientX-s.left,y=e.clientY-s.top;
  if(game){game.x=Math.max(.08,Math.min(.92,x/s.width));return}
  if(!stage.classList.contains('brush'))return;$('tool').style.left=x+'px';$('tool').style.top=y+'px';if(!last)return;
- const c=cow.getBoundingClientRect();if(e.clientX>c.left+c.width*.15&&e.clientX<c.right-c.width*.15&&e.clientY>c.top+c.height*.2)len+=Math.hypot(e.clientX-last[0],e.clientY-last[1]);last=[e.clientX,e.clientY];
- if(len>75){len=0;fx('puff',x,y);FX.brush();if(S.coat>=99){noBrush();last=null;fx('heart',...at(200,140),6);say('Wie frisch vom Friseur!');quest('brush');moo();return}strokes++;S.coat=clamp(S.coat+4);if(strokes%4==0){boost(S,{ge:1,bo:istTag('kuschel')?2:1});cnt('strich');gain('coat',0,4)}else{save();draw()}}});
-cow.addEventListener('click',()=>{if(game||walking||stage.classList.contains('brush'))return;if(S.sleep)return say('Chrrr … püüü …');pop('happy');fx('heart',...at(200,120),3);S.mood=clamp(S.mood+3);pets=pets.filter(t=>now()-t<6e4);const petOk=pets.length<6;if(petOk){pets.push(now());cnt('pet');boost(S,{bo:istTag('kuschel')?2:1})}save();draw();if(S.neck=='glocke')bell();if(Math.random()<.5)moo();else FX.tap();if(!petOk)say('Jetzt ist es genug gestreichelt.');else say(['Hihi, das kitzelt! Vertrauen +1','Mehr, bitte. Vertrauen +1','Muuuh! Vertrauen +1','Genau da, hinterm Ohr. Vertrauen +1','Du bist nett. Vertrauen +1'][Math.random()*5|0])});
+ const c=cow.getBoundingClientRect();if(e.clientX>c.left+c.width*.03&&e.clientX<c.right-c.width*.03&&e.clientY>c.top+c.height*.04&&e.clientY<c.bottom+10)len+=Math.hypot(e.clientX-last[0],e.clientY-last[1]);last=[e.clientX,e.clientY];
+ if(len>55){len=0;fx('puff',x,y);FX.brush();if(S.coat>=99){noBrush();last=null;bEnd=now();fx('heart',...at(200,140),6);say('Wie frisch vom Friseur!');quest('brush');moo();return}strokes++;S.coat=clamp(S.coat+4);if(strokes%4==0){boost(S,{ge:1,bo:istTag('kuschel')?2:1});cnt('strich');gain('coat',0,4)}else{save();draw()}}});
+cow.addEventListener('click',()=>{if(game||walking||stage.classList.contains('brush')||now()-bEnd<900)return;if(S.sleep)return say('Chrrr … püüü …');pop('happy');fx('heart',...at(200,120),3);S.mood=clamp(S.mood+3);pets=pets.filter(t=>now()-t<6e4);const petOk=pets.length<6;if(petOk){pets.push(now());cnt('pet');boost(S,{bo:istTag('kuschel')?2:1})}save();draw();if(S.neck=='glocke')bell();if(Math.random()<.5)moo();else FX.tap();if(!petOk)say('Jetzt ist es genug gestreichelt.');else say(['Hihi, das kitzelt! Vertrauen +1','Mehr, bitte. Vertrauen +1','Muuuh! Vertrauen +1','Genau da, hinterm Ohr. Vertrauen +1','Du bist nett. Vertrauen +1'][Math.random()*5|0])});
 $('poos').onclick=e=>{const b=e.target.closest('.poo');if(!b)return;fx('coin',b.offsetLeft+28,b.offsetTop+10,2);S.poo--;S.gold+=2;S.xp+=3;quest('poo');if(S.poo<1)S.pooAt=now();FX.scoop();save();draw();say(S.poo?'Danke, da liegt noch was.':'Alles sauber!')};
 $('gift').innerHTML=svg(I.gift);$('gift').onclick=()=>{S.gift=day();S.gold+=10;fx('coin',$('gift').offsetLeft+28,$('gift').offsetTop,6);FX.gift();save();draw();say('Tagesgeschenk: 10 Taler!')};
 /* ---- Laden ---- */
