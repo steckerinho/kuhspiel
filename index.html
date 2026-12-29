@@ -600,7 +600,7 @@ function draw(){const a=age(),h=new Date().getHours(),i=AGE.indexOf(a),nx=AGE[i+
  stage.classList.toggle('dim',S.sleep);stage.classList.toggle('stall',!!S.stall);stage.classList.toggle('night',h<6||h>=19);stage.classList.toggle('dawn',h==6||h==7||h==17||h==18);
  $('shop').innerHTML=svg(I.coin)+`<span>${S.gold}</span>`;$('snd').innerHTML=svg(S.mute?I.off:I.on);$('snd').setAttribute('aria-label',S.mute?'Ton einschalten':'Ton ausschalten');
  $('gift').hidden=S.gift==day();
- if(S.poo!=pooN){pooN=S.poo;$('poos').innerHTML=[[7,5],[79,9],[72,1],[22,0]].slice(0,S.poo).map(([l,b])=>`<button class="poo" aria-label="Kuhfladen wegräumen" style="left:${l}%;bottom:${b}%">${svg(I.poo)}</button>`).join('')}
+ if(S.poo!=pooN){pooN=S.poo;$('poos').innerHTML=[[25,0],[60,0],[43,-1],[4,-2]].slice(0,S.poo).map(([l,b])=>`<button class="poo" aria-label="Kuhfladen wegräumen" style="left:${l}%;bottom:${b}%">${svg(I.poo)}</button>`).join('')}
  kalbUI();dekoUI();koederUI();vorratUI();gesUI();schloss();
  if(!game&&now()>sayT&&$('say').textContent!=(bg=wish()))$('say').textContent=bg}
 /* ---- Effekte und Ton ---- */
